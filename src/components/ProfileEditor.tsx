@@ -2,17 +2,6 @@ import React, { useState } from "react";
 import { TextInput } from "./TextInput";
 import { ProfilePreview } from "./ProfilePreview";
 
-/**
- * ProfileEditor - The parent component that owns all form state
- *
- * Responsibilities:
- * - Manages form values (name, email)
- * - Tracks which fields have been "touched"
- * - Validates input (after fields are touched)
- * - Passes controlled props down to TextInput
- * - Computes whether overall profile is valid
- */
-
 interface FormState {
   name: string;
   email: string;

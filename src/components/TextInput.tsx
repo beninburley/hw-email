@@ -1,14 +1,5 @@
 import React from "react";
 
-/**
- * TextInput - A fully controlled, reusable input component
- *
- * This component:
- * - Does NOT use useState (fully controlled by parent)
- * - Accepts all state and handlers via props
- * - Is reusable across different forms
- */
-
 interface TextInputProps {
   label: string;
   value: string;
@@ -24,11 +15,6 @@ export const TextInput: React.FC<TextInputProps> = ({
   onBlur,
   error,
 }) => {
-  // TODO: Consider alternative patterns:
-  // - Could onChange accept (value: string) instead of the event?
-  // - What are the tradeoffs of forwarding the raw event vs extracting the value?
-  // - How does this affect reusability and parent component design?
-
   return (
     <div style={{ marginBottom: "1rem" }}>
       <label style={{ display: "block", marginBottom: "0.25rem" }}>

@@ -1,15 +1,5 @@
 import React from "react";
 
-/**
- * ProfilePreview - A pure presentational component
- *
- * This component is "pure" because:
- * - It has no internal state
- * - It has no event handlers or side effects
- * - It only receives data via props and renders it
- * - Same props always produce same output
- */
-
 interface ProfilePreviewProps {
   name: string;
   email: string;
