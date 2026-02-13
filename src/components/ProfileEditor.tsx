@@ -47,7 +47,7 @@ export const ProfileEditor: React.FC = () => {
     const nameError = validateField("name", formValues.name);
     const emailError = validateField("email", formValues.email);
 
-    return nameError === "" && emailError === ""; // Placeholder - replace with actual logic
+    return nameError === "" && emailError === "";
   };
 
   const getError = (field: keyof FormState): string | undefined => {
