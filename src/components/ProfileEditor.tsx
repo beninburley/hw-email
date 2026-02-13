@@ -64,23 +64,20 @@ export const ProfileEditor: React.FC = () => {
   // Remove this line when you use these functions in getError and the handlers
   void validateField;
 
-  // This should update the form values state
-  // Type signature is provided - implement the body
   const handleChange =
-    (_field: keyof FormState) => (_e: React.ChangeEvent<HTMLInputElement>) => {
-      // TODO: Update the appropriate field in formValues
-      // Hint: You may want to use the functional setState pattern
-      // Example: setFormValues(prev => ({ ...prev, [field]: e.target.value }))
+    (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      setFormValues((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
   // TODO: Implement blur handler
   // This should mark a field as "touched"
   // Consider: Why do we track touched state separately?
   const handleBlur =
-    (_field: keyof FormState) => (_e: React.FocusEvent<HTMLInputElement>) => {
+    (field: keyof FormState) => (_e: React.FocusEvent<HTMLInputElement>) => {
       // TODO: Mark this field as touched
       // Think about: What happens if you mark it touched on every change instead?
       // Example: setTouched(prev => ({ ...prev, [field]: true }))
+      setTouched((prev) => ({ ...prev, [field]: true }));
     };
 
   // TODO: Compute whether the profile is valid
