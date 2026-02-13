@@ -28,7 +28,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = ({
         padding: "1rem",
         border: "1px solid #ccc",
         borderRadius: "4px",
-        backgroundColor: "#f9f9f9",
+        backgroundColor: "#f9f9f900",
       }}
     >
       <h3>Profile Preview</h3>

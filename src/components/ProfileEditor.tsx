@@ -13,9 +13,6 @@ import { ProfilePreview } from "./ProfilePreview";
  * - Computes whether overall profile is valid
  */
 
-// TODO: Define a type for your form state structure
-// Consider: Should these be in one object or separate state variables?
-// What are the tradeoffs of each approach?
 interface FormState {
   name: string;
   email: string;
@@ -27,8 +24,6 @@ interface TouchedState {
 }
 
 export const ProfileEditor: React.FC = () => {
-  // TODO: Initialize your state
-  // Think about: What initial values make sense?
   const [formValues, setFormValues] = useState<FormState>({
     name: "",
     email: "",
@@ -39,75 +34,47 @@ export const ProfileEditor: React.FC = () => {
     email: false,
   });
 
-  // Suppress unused variable warnings for scaffolding
-  // Remove this line when you implement the handlers below
-  void setFormValues;
-  void touched;
-  void setTouched;
+  const validateField = (field: keyof FormState, value: string): string => {
+    if (field === "email" && !value.includes("@")) {
+      return "Email must contain '@'";
+    } else if (field === "name" && value.trim() === "") {
+      return "Name is required";
+    }
 
-  // TODO: Implement validation logic
-  // Questions to consider:
-  // - Should validation run on every render?
-  // - Should it run only when a field is touched?
-  // - What data structure should validation errors use?
-  const validateField = (_field: keyof FormState, _value: string): string => {
-    // TODO: Implement validation rules
-    // - Name must be non-empty
-    // - Email must contain "@"
-    // Return empty string if valid, error message if invalid
-
-    return ""; // Placeholder - replace with validation logic
+    return "";
   };
-
-  // TODO: Implement change handler
-  // Suppress unused variable warnings for scaffolding functions
-  // Remove this line when you use these functions in getError and the handlers
-  void validateField;
 
   const handleChange =
     (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) => {
       setFormValues((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-  // TODO: Implement blur handler
-  // This should mark a field as "touched"
-  // Consider: Why do we track touched state separately?
   const handleBlur =
     (field: keyof FormState) => (_e: React.FocusEvent<HTMLInputElement>) => {
-      // TODO: Mark this field as touched
-      // Think about: What happens if you mark it touched on every change instead?
-      // Example: setTouched(prev => ({ ...prev, [field]: true }))
       setTouched((prev) => ({ ...prev, [field]: true }));
     };
 
-  // TODO: Compute whether the profile is valid
-  // Consider: Should this be computed during render, or stored in state?
-  // What are the tradeoffs?
   const isProfileValid = (): boolean => {
-    // TODO: Implement logic to check if all fields are valid
-    // Hint: A profile is valid if both name is non-empty AND email contains "@"
+    const nameError = validateField("name", formValues.name);
+    const emailError = validateField("email", formValues.email);
 
-    return false; // Placeholder - replace with actual logic
+    return nameError === "" && emailError === ""; // Placeholder - replace with actual logic
   };
 
-  // TODO: Compute error messages for each field
-  // Should errors be shown before a field is touched?
-  const getError = (_field: keyof FormState): string | undefined => {
-    // TODO: Implement logic to return error message if:
-    // 1. The field has been touched, AND
-    // 2. The field is invalid
-    // Otherwise return undefined
-    // You may need to use: touched[field], validateField(field, formValues[field])
+  const getError = (field: keyof FormState): string | undefined => {
+    if (!touched[field]) {
+      return undefined;
+    }
 
-    return undefined; // Placeholder
+    const errorMessage = validateField(field, formValues[field]);
+
+    return errorMessage || undefined;
   };
 
   return (
     <div style={{ padding: "2rem", maxWidth: "600px", margin: "0 auto" }}>
       <h2>Profile Editor</h2>
 
-      {/* TODO: Wire up the TextInput components with proper props */}
-      {/* Consider: How should you pass the change and blur handlers? */}
       <TextInput
         label="Name"
         value={formValues.name}
@@ -124,7 +91,6 @@ export const ProfileEditor: React.FC = () => {
         error={getError("email")}
       />
 
-      {/* TODO: Verify ProfilePreview receives correct props */}
       <ProfilePreview
         name={formValues.name}
         email={formValues.email}
